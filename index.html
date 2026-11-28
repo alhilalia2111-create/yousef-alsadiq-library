@@ -67,6 +67,11 @@
     .description { min-height: 28px; margin: 0; color: var(--muted); font-size: 13px; }
     .card-actions { justify-content: flex-start; margin-top: auto; padding-top: 14px; }
     .card-actions .favorite { margin-right: auto; border: 0; background: none; color: var(--gold); font-size: 20px; }
+    .video-player { width: min(100%, 430px); margin: 14px auto 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #10191b; }
+    .video-player iframe { display: block; width: 100%; border: 0; }
+    .video-player.tiktok iframe { aspect-ratio: 9 / 16; max-height: 650px; }
+    .video-player.facebook iframe { aspect-ratio: 16 / 9; }
+    .player-fallback { display: block; padding: 8px; background: white; color: var(--primary); text-align: center; font-size: 12px; }
     .empty { grid-column: 1 / -1; padding: 34px; color: var(--muted); text-align: center; }
     footer { padding: 24px 0; background: #102b35; color: #d4e2dc; text-align: center; font-size: 13px; }
     .footer-row { justify-content: center; }
@@ -131,7 +136,7 @@
     <section class="panel">
       <div class="section-head"><div><h2>🌿 رسالة المكتبة</h2><p class="muted">الكلمة الطيبة والعلم النافع يصلان إلى الجميع</p></div></div>
       <p>مكتبة رقمية تهدف إلى جمع وتنظيم المقاطع الدعوية والتوجيهية المنسوبة إلى فضيلة الشيخ يوسف الصادق، وتيسير الوصول إليها والاستفادة منها ومشاركتها.</p>
-      <p class="muted">تُفتح المقاطع من مصادرها الأصلية؛ لا يعيد الموقع استضافة الفيديوهات.</p>
+      <p class="muted">تُعرض المقاطع داخل الصفحة عبر مشغلات المنصات الرسمية؛ لا يعيد الموقع استضافة الفيديوهات.</p>
     </section>
 
   </main>

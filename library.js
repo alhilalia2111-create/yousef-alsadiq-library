@@ -71,13 +71,14 @@ function makeVideoCard(video) {
 
   const actions = document.createElement("div");
   actions.className = "card-actions";
-  const open = document.createElement("a");
-  open.className = "btn small";
-  open.href = video.url;
-  open.target = "_blank";
-  open.rel = "noopener noreferrer";
-  open.textContent = "▶ مشاهدة";
-  open.setAttribute("aria-label", `مشاهدة ${video.title} على ${video.platform}`);
+  const play = document.createElement("button");
+  play.className = "btn small";
+  play.type = "button";
+  play.dataset.action = "embed";
+  play.dataset.id = String(video.id);
+  play.setAttribute("aria-expanded", "false");
+  play.setAttribute("aria-label", `تشغيل ${video.title} داخل الصفحة`);
+  play.textContent = "▶ تشغيل هنا";
 
   const copy = document.createElement("button");
   copy.className = "btn outline small";
@@ -98,9 +99,52 @@ function makeVideoCard(video) {
     `${saved ? "إزالة" : "إضافة"} ${video.title} ${saved ? "من" : "إلى"} المفضلة`
   );
   favorite.textContent = saved ? "★" : "☆";
-  actions.append(open, copy, favorite);
+  actions.append(play, copy, favorite);
   card.append(top, title, description, actions);
   return card;
+}
+
+function getPlayerUrl(video) {
+  const source = new URL(video.url);
+  if (video.platform === "TikTok" && source.hostname === "www.tiktok.com") {
+    const match = source.pathname.match(/^\/@[\w.]+\/video\/(\d+)\/?$/);
+    if (match) {
+      return `https://www.tiktok.com/player/v1/${match[1]}?controls=1&autoplay=0`;
+    }
+  }
+  if (video.platform === "Facebook" && source.hostname === "www.facebook.com" &&
+      /^\/reel\/\d+\/?$/.test(source.pathname)) {
+    const parameters = new URLSearchParams({
+      href: source.href,
+      show_text: "false",
+      width: "500"
+    });
+    return `https://www.facebook.com/plugins/video.php?${parameters.toString()}`;
+  }
+  throw new Error("رابط المقطع غير صالح للتضمين.");
+}
+
+function makeVideoPlayer(video) {
+  const player = document.createElement("div");
+  player.className = `video-player ${video.platform.toLowerCase()}`;
+
+  const frame = document.createElement("iframe");
+  frame.src = getPlayerUrl(video);
+  frame.title = `مشغل ${video.title} على ${video.platform}`;
+  frame.loading = "lazy";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+  frame.allowFullscreen = true;
+
+  const fallback = document.createElement("a");
+  fallback.className = "player-fallback";
+  fallback.href = video.url;
+  fallback.target = "_blank";
+  fallback.rel = "noopener noreferrer";
+  fallback.textContent = "إذا لم يعمل المشغل، افتح المقطع من مصدره";
+
+  player.append(frame, fallback);
+  return player;
 }
 
 function render() {
@@ -173,7 +217,23 @@ elements.cards.addEventListener("click", event => {
   if (!button) return;
   const video = videos.find(item => item.id === Number(button.dataset.id));
   if (!video) return;
-  if (button.dataset.action === "copy") {
+  if (button.dataset.action === "embed") {
+    const card = button.closest(".video-card");
+    const existingPlayer = card.querySelector(".video-player");
+    if (existingPlayer) {
+      existingPlayer.remove();
+      button.textContent = "▶ تشغيل هنا";
+      button.setAttribute("aria-expanded", "false");
+      return;
+    }
+    try {
+      card.appendChild(makeVideoPlayer(video));
+      button.textContent = "إغلاق المشغل";
+      button.setAttribute("aria-expanded", "true");
+    } catch {
+      notify("تعذر إعداد مشغل هذا المقطع.");
+    }
+  } else if (button.dataset.action === "copy") {
     copyLink(video.url);
   } else if (button.dataset.action === "favorite") {
     favorites = favorites.includes(video.id)
