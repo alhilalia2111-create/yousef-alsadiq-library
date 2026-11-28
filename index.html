@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b35">
+  <meta name="description" content="المكتبة الدعوية الرقمية للشيخ يوسف الصادق في الهلالية">
+  <title>مكتبة الشيخ يوسف الصادق الرقمية</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f6f5;
+      --surface: #fff;
+      --ink: #18343a;
+      --muted: #718184;
+      --primary: #176b59;
+      --primary-dark: #105342;
+      --gold: #c59a4b;
+      --line: #e3eae7;
+      --danger: #a83f3f;
+      --shadow: 0 8px 30px #173c3210;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Tahoma, Arial, sans-serif; line-height: 1.8; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .container { width: min(1120px, 94%); margin-inline: auto; }
+    .hero { position: relative; overflow: hidden; padding: 28px 0 78px; color: white; background: linear-gradient(130deg, #102b35, #176b59); }
+    .hero::after { position: absolute; left: 4%; top: -110px; color: #ffffff0b; content: "۞"; font-size: 290px; pointer-events: none; }
+    .topbar, .hero-actions, .toolbar, .stats, .section-head, .card-top, .card-actions, .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .topbar { color: #e1d4b6; font-size: 14px; }
+    h1 { margin: 26px 0 4px; font-size: clamp(30px, 5vw, 48px); line-height: 1.35; }
+    h2 { margin: 0; font-size: 21px; }
+    .subtitle { margin: 0; color: #d5e7df; }
+    .hero-copy { max-width: 700px; color: #e7f2ed; }
+    .hero-actions { justify-content: flex-start; margin-top: 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 16px; border: 1px solid transparent; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; text-decoration: none; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn.gold { background: var(--gold); color: #172f31; }
+    .btn.light { background: white; color: var(--primary); }
+    .btn.outline { border-color: var(--line); background: transparent; color: var(--ink); }
+    .btn.small { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+    main { padding: 26px 0 55px; }
+    .stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: -52px; }
+    .stat { padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+    .stat strong { display: block; color: var(--primary); font-size: 27px; }
+    .stat span, .muted { color: var(--muted); font-size: 13px; }
+    .panel { margin-top: 22px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .section-head { margin-bottom: 15px; }
+    .section-head > div > .muted { margin: 2px 0 0; }
+    .toolbar { justify-content: flex-start; }
+    .field { min-width: 170px; flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: #f8faf9; color: var(--ink); }
+    .field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #176b5918; }
+    .search { min-width: min(260px, 100%); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { padding: 6px 13px; border: 1px solid var(--line); border-radius: 30px; background: white; color: var(--ink); }
+    .chip[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: white; }
+    .result-count { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 18px; }
+    .video-card { display: flex; min-width: 0; flex-direction: column; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: white; transition: transform .18s, box-shadow .18s; }
+    .video-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .number { color: var(--muted); font-size: 12px; }
+    .platform { padding: 3px 10px; border-radius: 20px; background: #edf4f0; color: var(--primary); font-size: 11px; }
+    .platform.facebook { background: #edf1ff; color: #3155a4; }
+    .video-card h3 { margin: 13px 0 7px; font-size: 18px; }
+    .description { min-height: 28px; margin: 0; color: var(--muted); font-size: 13px; }
+    .card-actions { justify-content: flex-start; margin-top: auto; padding-top: 14px; }
+    .card-actions .favorite { margin-right: auto; border: 0; background: none; color: var(--gold); font-size: 20px; }
+    .empty { grid-column: 1 / -1; padding: 34px; color: var(--muted); text-align: center; }
+    footer { padding: 24px 0; background: #102b35; color: #d4e2dc; text-align: center; font-size: 13px; }
+    .footer-row { justify-content: center; }
+    .toast { position: fixed; z-index: 20; right: 50%; bottom: 20px; max-width: min(90vw, 520px); padding: 10px 16px; transform: translateX(50%); border-radius: 10px; background: #183c32; color: white; box-shadow: var(--shadow); }
+    .toast[hidden] { display: none; }
+    @media (max-width: 850px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .cards { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+      .field, .search { min-width: 100%; }
+      .hero { padding-bottom: 70px; }
+      .section-head { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="topbar"><div>✦ مدينة الهلالية الرقمية</div><div>المكتبة الدعوية الرقمية</div></div>
+      <h1>مكتبة الشيخ يوسف الصادق</h1>
+      <p class="subtitle">إمام وخطيب مسجد بر الوالدين – الهلالية</p>
+      <p class="hero-copy">منبر العلم والتذكير والدعوة إلى الخير</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#library">استعرض المكتبة ↓</a>
+        <button class="btn light" type="button" id="shareLibrary">مشاركة المكتبة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="إحصاءات المكتبة">
+      <div class="stat"><strong id="totalCount">0</strong><span>إجمالي التلاوات</span></div>
+      <div class="stat"><strong id="tiktokCount">0</strong><span>TikTok</span></div>
+      <div class="stat"><strong id="facebookCount">0</strong><span>Facebook</span></div>
+      <div class="stat"><strong id="favoriteCount">0</strong><span>المفضلة</span></div>
+    </section>
+
+    <section class="panel" id="library">
+      <div class="section-head">
+        <div><h2>📚 فهرس التلاوات</h2><p class="muted">ابحث واستعرض المقاطع حسب المنصة أو رقم التلاوة.</p></div>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" class="field search" type="search" placeholder="ابحث عن تلاوة..." aria-label="البحث في التلاوات">
+        <select id="sortSelect" class="field" aria-label="ترتيب التلاوات">
+          <option value="asc">الأقدم في السجل أولاً</option>
+          <option value="desc">الأحدث في السجل أولاً</option>
+          <option value="title">ترتيب العناوين</option>
+        </select>
+      </div>
+      <div class="filters" aria-label="تصفية التلاوات">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-filter="TikTok" aria-pressed="false">TikTok</button>
+        <button class="chip" type="button" data-filter="Facebook" aria-pressed="false">Facebook</button>
+        <button class="chip" type="button" data-filter="favorites" aria-pressed="false">⭐ المفضلة</button>
+      </div>
+      <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>🌿 رسالة المكتبة</h2><p class="muted">الكلمة الطيبة والعلم النافع يصلان إلى الجميع</p></div></div>
+      <p>مكتبة رقمية تهدف إلى جمع وتنظيم المقاطع الدعوية والتوجيهية المنسوبة إلى فضيلة الشيخ يوسف الصادق، وتيسير الوصول إليها والاستفادة منها ومشاركتها.</p>
+      <p class="muted">تُفتح المقاطع من مصادرها الأصلية؛ لا يعيد الموقع استضافة الفيديوهات.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>🕌 مكتبة الشيخ يوسف الصادق الرقمية</span><span>مسجد بر الوالدين – الهلالية</span>
+      <span>جميع الحقوق محفوظة © <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="library.js" defer></script>
+</body>
+</html>
