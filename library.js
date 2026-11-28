@@ -133,7 +133,7 @@ function makeVideoPlayer(video) {
   frame.title = `مشغل ${video.title} على ${video.platform}`;
   frame.loading = "lazy";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+  frame.allow = "autoplay; encrypted-media; picture-in-picture";
   frame.allowFullscreen = true;
 
   const fallback = document.createElement("a");
@@ -145,6 +145,14 @@ function makeVideoPlayer(video) {
 
   player.append(frame, fallback);
   return player;
+}
+
+function closeVideoPlayer(player) {
+  const card = player.closest(".video-card");
+  const button = card.querySelector('button[data-action="embed"]');
+  player.remove();
+  button.textContent = "▶ تشغيل هنا";
+  button.setAttribute("aria-expanded", "false");
 }
 
 function render() {
@@ -221,12 +229,11 @@ elements.cards.addEventListener("click", event => {
     const card = button.closest(".video-card");
     const existingPlayer = card.querySelector(".video-player");
     if (existingPlayer) {
-      existingPlayer.remove();
-      button.textContent = "▶ تشغيل هنا";
-      button.setAttribute("aria-expanded", "false");
+      closeVideoPlayer(existingPlayer);
       return;
     }
     try {
+      document.querySelectorAll(".video-player").forEach(closeVideoPlayer);
       card.appendChild(makeVideoPlayer(video));
       button.textContent = "إغلاق المشغل";
       button.setAttribute("aria-expanded", "true");
